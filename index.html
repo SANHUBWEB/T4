@@ -1505,9 +1505,7 @@
     }
 
     function parseM3U(m3uText, sourceLabel = "in.m3u") {
-      const lines = m3uText.split(/
-?
-/);
+      const lines = m3uText.split(/\r?\n/);
       const parsed = [];
       let pendingMeta = null;
 
@@ -1790,7 +1788,7 @@
 
       const logoWrap = document.getElementById("activeChLogo");
       if (ch.logo) {
-        logoWrap.innerHTML = `<img src="${ch.logo}" alt="${ch.name}" onerror="this.parentElement.textContent='${ch.name.slice(0, 2).toUpperCase()}'" />`;
+        logoWrap.innerHTML = `<img src="${ch.logo}" alt="${ch.name}" onerror="this.parentElement.textContent=this.alt.slice(0,2).toUpperCase()" />`;
       } else {
         logoWrap.textContent = ch.name.slice(0, 2).toUpperCase();
       }
@@ -2026,7 +2024,7 @@
         card.style.animationDelay = `${Math.min(idx * 18, 280)}ms`;
 
         const logoHtml = ch.logo
-          ? `<img src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.parentElement.textContent='${ch.name.slice(0, 2).toUpperCase()}'" />`
+          ? `<img src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.parentElement.textContent=this.alt.slice(0,2).toUpperCase()" />`
           : ch.name.slice(0, 2).toUpperCase();
 
         const badgeClass = hStatus === "working" ? "status-working" : "status-checking";
